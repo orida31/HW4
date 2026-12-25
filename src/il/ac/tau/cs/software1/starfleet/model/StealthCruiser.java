@@ -10,56 +10,25 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class StealthCruiser implements Spaceship {
+public class StealthCruiser extends Fighter {
+	 
+	private static final int CLOAKING_DEVICE_COST = 50;
+	private static final int LASER_FIRE_POWER = 10;
+	private static final int LASER_COST = 100;
+	private static int count = 0;
+	private StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
 
-	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
-		// TODO (Question 2): implement
+		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
+		count++;
 	}
 
 	// Creates a stealth cruiser with the standard weapons (see the assignment document)
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers) {
-		// TODO (Question 2): implement
-	}
-
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
+		this(name, commissionYear, maximalSpeed, crewMembers, List.of(new Weapon("Laser Cannons", LASER_FIRE_POWER, LASER_COST)));
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	// The weapons that are installed on the ship
-	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
+		return super.getAnnualMaintenanceCost() + CLOAKING_DEVICE_COST * count;
 	}
 }
