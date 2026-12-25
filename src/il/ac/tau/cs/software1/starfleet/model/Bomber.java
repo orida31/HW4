@@ -25,11 +25,17 @@ public class Bomber extends myBattleShip {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return BASE_COST + getWeaponsCost() + (DISCOUNT_PARTS - numberOfTechnicians)*DISCOUNT_PARTS;
+		return BASE_COST + getWeaponsCost() * (DISCOUNT_PARTS - numberOfTechnicians)/DISCOUNT_PARTS;
 	}
 
 	// The number of technicians on the ship (between 0 and 5)
 	public int getNumberOfTechnicians() {
 		return this.numberOfTechnicians;
+	}
+
+	@Override
+	public String toString(){
+		return super.toString() + "\n"
+		+"\tNumberOfTechnicians=" + numberOfTechnicians;
 	}
 }

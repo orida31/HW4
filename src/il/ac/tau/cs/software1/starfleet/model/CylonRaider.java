@@ -23,6 +23,6 @@ public class CylonRaider extends myBattleShip {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return BASE_COST + getWeaponsCost() + (int) (ENGEEN_COST_PER_SPEED * maximalSpeed);
+		return BASE_COST + getWeaponsCost() + (int) (ENGEEN_COST_PER_SPEED * maximalSpeed) + COST_PER_MEMBER * crew.size();
 	}
 }

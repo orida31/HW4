@@ -32,5 +32,20 @@ public abstract class myBattleShip extends mySpaceship {
     }
     return sum;
     }
+
+    
+    @Override
+	public String toString(){
+		String re = super.toString() + "\n"
+		+"\tWeaponArray=[";
+        for(int i = 0; i < weapons.size(); i++){
+            re += weapons.get(i).toString();
+            if (i != weapons.size() - 1){
+                re += ", ";
+            }
+        }
+
+        return re + "]";
+	}
 }
     

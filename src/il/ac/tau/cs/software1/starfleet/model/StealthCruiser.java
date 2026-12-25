@@ -16,7 +16,7 @@ public class StealthCruiser extends Fighter {
 	private static final int LASER_FIRE_POWER = 10;
 	private static final int LASER_COST = 100;
 	private static int count = 0;
-	private StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
+	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
 
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
 		count++;
