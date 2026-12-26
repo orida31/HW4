@@ -8,7 +8,7 @@ public class A4 implements Iterable<String> {
     private int k;
     public A4(String[] strings, int k){
         this.strings = strings;
-        this.k = k;
+        this.k = k * strings.length;
     }
 
     @Override
