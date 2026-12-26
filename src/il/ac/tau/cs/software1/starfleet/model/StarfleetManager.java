@@ -102,8 +102,8 @@ public class StarfleetManager {
 	 * This method is given to you as well, but it has a bug: see Question 10.
 	 */
 	public static float getAverageAgeOfFleetOfficers(Collection<Spaceship> fleet) {
-		int sumOfAges = 0;
-		int numberOfOfficers = 0;
+		float sumOfAges = 0f;
+		float numberOfOfficers = 0f;
 		for (Spaceship ship : fleet) {
 			for (CrewMember crewMember : ship.getCrewMembers()) {
 				if (crewMember instanceof Officer) {
