@@ -8,7 +8,7 @@ public class B4 implements Iterator<String>{
     private int idx = 0;
 	public B4(String[] strings, int k){
        this.strings = strings;
-       this.k = k;
+       this.k = k * strings.length;
     }
 
     public boolean hasNext(){
